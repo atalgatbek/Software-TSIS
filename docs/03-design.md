@@ -32,7 +32,7 @@ is the same on every public page, so any public page is one click away (NFR-02).
 
 ## 2. Low-fidelity wireframes
 
-### Desktop (≥ 900 px)
+### Desktop (≥ 1024 px)
 
 ```
 +--------------------------------------------------------------------------+
@@ -59,7 +59,7 @@ is the same on every public page, so any public page is one click away (NFR-02).
 +--------------------------------------------------------------------------+
 ```
 
-### Mobile (< 900 px)
+### Mobile and tablet (< 1024 px)
 
 ```
 +----------------------------+
