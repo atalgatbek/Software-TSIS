@@ -1,0 +1,36 @@
+Verification of the agentic code review findings (T7)
+Date: 2026-11-26. Environment: Linux container, PHP 8.3, MariaDB 10.11 (same family as
+InfinityFree MySQL), Chromium via Playwright. Every important finding was reproduced
+BEFORE fixing and checked again AFTER fixing.
+
+R1  Accent-insensitive username lookup on MySQL (login rate-limit bypass)
+BEFORE (schema utf8mb4_unicode_ci, no username rule) - the account "reviewer" is found by:
+  "reviewer"   matches=1  rate-limit key=2d70999ae1
+  "REVIEWER"   matches=1  rate-limit key=2d70999ae1
+  "révièwer"   matches=1  rate-limit key=22294bb7ee   <- same account, different counter
+  "rëvíewer"   matches=1  rate-limit key=3cee66426a   <- same account, different counter
+Reviewer's suggested column (ascii_bin) tested and REJECTED in that form:
+  SQLSTATE[HY000]: General error: 1267 Illegal mix of collations (ascii_bin,IMPLICIT)
+  and (utf8mb4_general_ci,COERCIBLE) for operation '='   -> a non-ASCII username = HTTP 500
+AFTER (column utf8mb4_bin + Auth::validUsername() before every query):
+  "reviewer"   matches=1
+  "REVIEWER"   matches=0
+  "révièwer" matches=0
+  "rëvíewer" matches=0
+  + e2e test T-38 passes on MariaDB (npm run test:e2e:mysql): accented and upper-case
+    spellings with the correct password are rejected.
+
+R2  Race between counting and recording failed logins
+Test: 30 parallel wrong-password POSTs (PHP_CLI_SERVER_WORKERS=16), each with its own session.
+BEFORE:  21 x 401 (password really checked), 9 x 429   - the limit should allow 5
+AFTER:    5 x 401, 25 x 429                              - exactly 5 checks
+  + unit test U-21: 30 attempts -> exactly 5 allowed, all 30 recorded.
+
+R5  Focus ring of the language switcher clipped
+BEFORE: R5-focus-before.png - only a thin bar on the left side of "РУС" is visible.
+AFTER:  R5-focus-after.png  - full ring inside the link, in the text colour.
+
+R7  Keyboard order differs from visual order on desktop (1280 px)
+BEFORE Tab order: Skip | Brand | ҚАЗ | РУС | ENG | theme | Home | Education | ... | Contact
+AFTER  Tab order: Skip | Brand | Home | Education | Projects | Interests | Plans | Contact | Log in | ҚАЗ | РУС | ENG
+       (matches the visual order: brand, menu, language, theme)

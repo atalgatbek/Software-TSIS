@@ -11,6 +11,12 @@ foreach (['I18n', 'Db', 'Csrf', 'Auth', 'RateLimiter', 'Validator', 'MessageRepo
     require APP_ROOT . "/lib/$class.php";
 }
 
+// A real PHP session for the Auth tests. It must start before any output.
+ini_set('session.save_path', sys_get_temp_dir());
+ini_set('session.use_cookies', '0');
+ini_set('error_log', '/dev/null'); // expected "DB connection failed" logs in U-18
+session_start();
+
 $results = ['pass' => 0, 'fail' => 0];
 
 function test(string $id, string $name, callable $body): void
@@ -186,25 +192,68 @@ test('U-12', 'View::e escapes HTML (XSS protection, NFR-05)', function (): void 
 
 echo "Database classes (SQLite in memory)\n";
 
-test('U-13', 'rate limiter blocks after the limit and forgets old attempts (AC-09.3)', function (): void {
-    $limiter = new RateLimiter(memoryDb(), 5, 900, 'login');
+test('U-13', 'rate limiter allows 5 attempts, blocks the 6th, forgets after 15 minutes (AC-09.3)', function (): void {
+    $limiter = new RateLimiter(memoryDb(), 5, 900, 'login', 'secret');
     $now = 1_800_000_000;
-    for ($i = 0; $i < 4; $i++) {
-        $limiter->hit('user|1.2.3.4', $now);
+    for ($i = 1; $i <= 5; $i++) {
+        check($limiter->attempt('user|1.2.3.4', $now), "attempt $i must be allowed");
     }
-    check(!$limiter->tooManyAttempts('user|1.2.3.4', $now), '4 attempts must be allowed');
-    $limiter->hit('user|1.2.3.4', $now);
-    check($limiter->tooManyAttempts('user|1.2.3.4', $now), '5 attempts must block');
-    check(!$limiter->tooManyAttempts('other|1.2.3.4', $now), 'other keys are not affected');
-    check(!$limiter->tooManyAttempts('user|1.2.3.4', $now + 901), 'window must expire after 15 minutes');
+    check(!$limiter->attempt('user|1.2.3.4', $now), 'attempt 6 must be blocked');
+    check($limiter->attempt('other|1.2.3.4', $now), 'other keys are not affected');
+    check($limiter->attempt('user|1.2.3.4', $now + 901), 'window must expire after 15 minutes');
 });
 
-test('U-14', 'rate limiter stores only hashes, not usernames or IPs (privacy)', function (): void {
+test('U-14', 'rate limiter stores keyed hashes only, not usernames or IPs (privacy, review R4)', function (): void {
     $pdo = memoryDb();
-    (new RateLimiter($pdo, 5, 900, 'login'))->hit('alice|10.0.0.1');
-    $row = $pdo->query('SELECT key_hash FROM login_attempts')->fetch();
-    same(64, strlen($row['key_hash']));
-    check(!str_contains($row['key_hash'], 'alice'));
+    (new RateLimiter($pdo, 5, 900, 'login', 'secret-a'))->attempt('alice|10.0.0.1');
+    (new RateLimiter($pdo, 5, 900, 'login', 'secret-b'))->attempt('alice|10.0.0.1');
+    $rows = $pdo->query('SELECT key_hash FROM login_attempts')->fetchAll(PDO::FETCH_COLUMN);
+    same(64, strlen($rows[0]));
+    check(!str_contains($rows[0], 'alice'));
+    check($rows[0] !== $rows[1], 'the secret must change the hash (HMAC), so hashes cannot be brute-forced without it');
+});
+
+test('U-21', 'rate limiter records BEFORE counting, so parallel requests cannot all pass (review R2)', function (): void {
+    $pdo = memoryDb();
+    $limiter = new RateLimiter($pdo, 5, 900, 'login', 's');
+    $allowed = 0;
+    for ($i = 0; $i < 30; $i++) {
+        $allowed += $limiter->attempt('target|1.1.1.1', 1_800_000_000) ? 1 : 0;
+    }
+    same(5, $allowed);
+    same(30, (int) $pdo->query('SELECT COUNT(*) FROM login_attempts')->fetchColumn(), 'blocked attempts are recorded too');
+});
+
+test('U-22', 'IPv6 addresses are grouped by /64, IPv4 kept, junk rejected (review R3)', function (): void {
+    same('2001:db8:1:2::/64', RateLimiter::normalizeIp('2001:db8:1:2:aaaa:bbbb:cccc:dddd'));
+    same('2001:db8:1:2::/64', RateLimiter::normalizeIp('2001:db8:1:2::1'));
+    same('203.0.113.7', RateLimiter::normalizeIp('203.0.113.7'));
+    same('unknown', RateLimiter::normalizeIp('not-an-ip'));
+    same('unknown', RateLimiter::normalizeIp(''));
+});
+
+test('U-23', 'usernames: only lower-case ASCII, so MySQL accent-insensitive matching cannot be abused (review R1)', function (): void {
+    check(Auth::validUsername('test-owner'));
+    check(Auth::validUsername('abilkhaiyr.t_2024'));
+    foreach (['révièwer', 'Reviewer', 'ab', 'reviewer ', 'a b c', str_repeat('a', 41), "owner\0"] as $bad) {
+        check(!Auth::validUsername($bad), 'must reject ' . json_encode($bad));
+    }
+    try {
+        Auth::createUser(memoryDb(), 'Ówner', 'password-12345', 'owner');
+    } catch (InvalidArgumentException) {
+        return;
+    }
+    throw new RuntimeException('createUser accepted a non-ASCII username');
+});
+
+test('U-24', 'session expires after 30 minutes without activity (NFR-05, review R11)', function (): void {
+    $now = 1_800_000_000;
+    $_SESSION = ['user' => ['id' => 1, 'username' => 'test-owner', 'role' => 'owner'], 'last_seen' => $now - 1799];
+    same('test-owner', Auth::user($now)['username'] ?? null, 'still active after 29:59');
+    same($now, $_SESSION['last_seen'], 'activity refreshes the timer');
+    $_SESSION['last_seen'] = $now - 1801;
+    same(null, Auth::user($now), 'must be logged out after 30:01');
+    same(PHP_SESSION_NONE, session_status(), 'session destroyed');
 });
 
 test('U-15', 'passwords are stored as hashes and verified (NFR-05)', function (): void {
@@ -231,10 +280,19 @@ test('U-17', 'messages: save, newest first, delete, 12-month retention (NFR-04)'
     $now = 1_800_000_000;
     $repo->save('Old', 'old@example.com', 'Old message text', 'en', $now - 400 * 86400);
     $repo->save('New', 'new@example.com', 'New message text', 'ru', $now);
-    $latest = $repo->latest();
+    $latest = $repo->latest(50, $now);
     same(1, count($latest), 'message older than 365 days must be deleted');
     same('New', $latest[0]['name']);
     $repo->delete((int) $latest[0]['id']);
+    same(0, $repo->count());
+});
+
+test('U-25', 'old messages are deleted when the owner reads them, even without new messages (review R4)', function (): void {
+    $pdo = memoryDb();
+    $pdo->prepare('INSERT INTO messages (name, email, body, lang, created_at) VALUES (?, ?, ?, ?, ?)')
+        ->execute(['Old', 'old@example.com', 'Old message text', 'en', 1_800_000_000 - 366 * 86400]);
+    $repo = new MessageRepository($pdo);
+    same([], $repo->latest(50, 1_800_000_000));
     same(0, $repo->count());
 });
 

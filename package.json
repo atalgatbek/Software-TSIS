@@ -9,6 +9,7 @@
     "lint": "node tools/lint-php.mjs",
     "test:unit": "php tests/php/run.php",
     "test:e2e": "playwright test",
+    "test:e2e:mysql": "TEST_MYSQL_DSN='mysql:host=127.0.0.1;dbname=sitetest;charset=utf8mb4' TEST_MYSQL_USER=site TEST_MYSQL_PASSWORD=site-pass playwright test",
     "test": "npm run lint && npm run test:unit && npm run test:e2e",
     "report": "node tools/build-report.mjs"
   },

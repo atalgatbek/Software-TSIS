@@ -12,7 +12,7 @@ test('T-16 empty form shows localized errors next to each field and keeps values
     await expect(page.locator('#message-error')).toHaveText('Пожалуйста, напишите сообщение.');
     await expect(page.locator('#name-error')).toHaveCount(0);
     await expect(page.locator('#email')).toHaveAttribute('aria-invalid', 'true');
-    await expect(page.locator('#email')).toHaveAttribute('aria-describedby', 'email-error');
+    await expect(page.locator('#email')).toHaveAttribute('aria-describedby', 'email-hint email-error'); // hint + error (review R6)
     await expect(page.locator('#name')).toHaveValue('Айгерим');
 });
 

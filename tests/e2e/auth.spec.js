@@ -101,3 +101,13 @@ test('T-29 reviewer cannot delete messages even with a valid form token (FR-12)'
     expect(response.status()).toBe(303);
     expect(response.headers()['location']).not.toContain('deleted=1');
 });
+
+test('T-38 accented or upper-case spellings of a username cannot log in (review R1; meaningful on MySQL)', async ({ page }) => {
+    for (const variant of ['tést-reviewer', 'TEST-REVIEWER', 'test-revièwer']) {
+        await page.goto('/login.php?lang=en');
+        await page.fill('#username', variant);
+        await page.fill('#password', REVIEWER.password); // the correct password
+        await page.click('form.form button[type=submit]');
+        await expect(page.locator('.notice-error')).toHaveText('Wrong username or password.');
+    }
+});

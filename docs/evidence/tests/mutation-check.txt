@@ -6,3 +6,7 @@ KILLED       output not escaped
 KILLED       missing Kazakh translation
 KILLED       language cookie not saved
 KILLED       honeypot ignored
+KILLED       count before record (race, review R2)
+KILLED       no username format check (review R1)
+KILLED       messages kept forever (review R4)
+KILLED       no idle timeout (review R11)

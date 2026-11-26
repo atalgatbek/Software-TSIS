@@ -1,4 +1,4 @@
-php -l: 31/31 files OK
+php -l: 32/32 files OK
 Translations
   ✔ U-01 kk, ru and en files have exactly the same keys (AC-07.4)
   ✔ U-02 no empty translations (AC-07.4)
@@ -15,15 +15,19 @@ Validation and escaping
   ✔ U-11 contact validation: length limits (2000 chars max)
   ✔ U-12 View::e escapes HTML (XSS protection, NFR-05)
 Database classes (SQLite in memory)
-  ✔ U-13 rate limiter blocks after the limit and forgets old attempts (AC-09.3)
-  ✔ U-14 rate limiter stores only hashes, not usernames or IPs (privacy)
+  ✔ U-13 rate limiter allows 5 attempts, blocks the 6th, forgets after 15 minutes (AC-09.3)
+  ✔ U-14 rate limiter stores keyed hashes only, not usernames or IPs (privacy, review R4)
+  ✔ U-21 rate limiter records BEFORE counting, so parallel requests cannot all pass (review R2)
+  ✔ U-22 IPv6 addresses are grouped by /64, IPv4 kept, junk rejected (review R3)
+  ✔ U-23 usernames: only lower-case ASCII, so MySQL accent-insensitive matching cannot be abused (review R1)
+  ✔ U-24 session expires after 30 minutes without activity (NFR-05, review R11)
   ✔ U-15 passwords are stored as hashes and verified (NFR-05)
   ✔ U-16 unknown role is rejected
   ✔ U-17 messages: save, newest first, delete, 12-month retention (NFR-04)
-DB connection failed: SQLSTATE[HY000] [14] unable to open database file
+  ✔ U-25 old messages are deleted when the owner reads them, even without new messages (review R4)
   ✔ U-18 Db reports unavailable instead of crashing (NFR-08)
 Repository hygiene
   ✔ U-19 secrets and private content are git-ignored (risk R2)
   ✔ U-20 app/ folder is denied by .htaccess
 
-20 passed, 0 failed
+25 passed, 0 failed
