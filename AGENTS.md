@@ -44,8 +44,9 @@ docs/                    T1–T8 documentation, diagrams (Mermaid), evidence
 | `npm install` | Dev tools only (Playwright, axe-core, marked, mermaid). Uses the Chromium already installed. |
 | `npm start` | Local preview at http://127.0.0.1:8080 (public pages; DB features need a config). |
 | `npm run lint` | `php -l` on every PHP file. |
-| `npm run test:unit` | 20 PHP unit tests. |
-| `npm run test:e2e` | 37 browser tests (starts two PHP servers with a fresh SQLite DB). |
+| `npm run test:unit` | 25 PHP unit tests. |
+| `npm run test:e2e` | 39 browser tests (starts two PHP servers with a fresh SQLite DB). |
+| `npm run test:e2e:mysql` | The same browser tests against a local MariaDB (database `sitetest`, user `site`), like on InfinityFree. |
 | `npm test` | All of the above. Must pass before every commit. |
 | `./tools/mutation-check.sh` | Breaks 8 rules on purpose and checks that tests fail. |
 | `npm run report` | Builds `dist/01_Report.pdf` and `dist/03_AI_Evidence.pdf` from `docs/`. |

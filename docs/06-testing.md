@@ -7,7 +7,7 @@
 | Static check | `php -l` on every PHP file | Syntax errors | `npm run lint` |
 | Unit | Own small runner (`tests/php/run.php`), SQLite in memory | Translations, i18n, validation, escaping, rate limiting, passwords, sessions, data retention, repository hygiene | `npm run test:unit` |
 | End-to-end | Playwright 1.63 + Chromium, real PHP server, fresh SQLite DB | Every user-visible requirement in a real browser | `npm run test:e2e` |
-| End-to-end on MySQL | Same 38 tests against MariaDB 10.11 (like InfinityFree) | MySQL schema and collation behaviour | `npm run test:e2e:mysql` |
+| End-to-end on MySQL | Same 39 tests against MariaDB 10.11 (like InfinityFree) | MySQL schema and collation behaviour | `npm run test:e2e:mysql` |
 | Accessibility | axe-core 4.14 inside Playwright (WCAG 2.0/2.1 A+AA + best practices) | All pages × 3 languages, dark theme, open menu, form errors, private area | part of `test:e2e` (T-30, T-31) |
 | Test quality | `tools/mutation-check.sh` | Breaks 12 rules on purpose; tests must fail | `./tools/mutation-check.sh` |
 | Security | Manual review + reproduction scripts + secret scan | Brute force, races, collation, headers, secrets | see §5 |
@@ -15,7 +15,7 @@
 | Deployed site | Launch checklist L-01…L-18 | HTTPS, assets, languages, forms on InfinityFree | `docs/08-deployment.md` §2 |
 
 **Latest results (2026-11-26):** `php -l` 32/32 OK · unit **25 passed, 0 failed** ·
-e2e **38 passed** on SQLite and **38 passed** on MariaDB · mutation check **12/12 killed**.
+e2e **39 passed** on SQLite and **39 passed** on MariaDB · mutation check **12/12 killed**.
 Logs: `docs/evidence/tests/`.
 
 ## 2. Executed tests
@@ -92,6 +92,7 @@ Logs: `docs/evidence/tests/`.
 | T-36 | External profile links correct; no phone/e-mail published | Links / privacy | Pass | Pass |
 | T-37 | Database down → public pages work, form/login show friendly message, no technical details | Error handling | Pass | Pass |
 | T-38 | Accented/upper-case username variants cannot log in | Security (review R1) | Pass | Pass |
+| T-39 | Space between header and first heading on every page (390 and 1280 px) | Layout (DEF-13) | Pass | Pass |
 
 Browser compatibility (automated) covers Chromium only — the container has no Firefox or
 WebKit. Other browsers are checked manually (§4.2).
@@ -128,7 +129,7 @@ Every acceptance criterion (AC) and non-functional requirement (NFR) from
 | FR-12 / AC-09.5 roles | `$isOwner` | T-18, T-24, T-29 | Pass |
 | FR-13 / AC-09.6 logout | `logout.php`, `Auth::logout` | T-27, T-28 | Pass |
 | FR-14 / AC-10.1 404 | `404.php`, `.htaccess`, router | T-08 | Pass |
-| NFR-01 / AC-11.1 responsive | CSS, mobile menu | T-09, T-11 | Pass |
+| NFR-01 / AC-11.1 responsive | CSS, mobile menu | T-09, T-11, T-39 | Pass |
 | NFR-02 usability (1 click, current page) | header nav | T-01 | Pass; manual test §4 |
 | NFR-03 / AC-11.2 accessibility | templates, CSS, JS | T-30–T-33 | Pass; manual checks §4.3 |
 | NFR-04 privacy | inventory, retention, HMAC keys | T-36, U-14, U-17, U-25, U-19 | Pass |
@@ -228,5 +229,6 @@ provider can read the server files.
 | DEF-10 | Agentic review R7 (tab order recorded) | Tab order ≠ visual order on desktop | DOM order changed | tab-order log in `verification.txt` |
 | DEF-11 | Agentic review R6, R8, R9 | Hint not announced; contradictory `aria-pressed`; content hidden if JS fails | See `07-ai-workflow.md` | T-16, T-11, T-14 |
 | DEF-12 | Own verification of review R1 | Reviewer's `ascii_bin` column caused "Illegal mix of collations" (HTTP 500) for non-ASCII input | `utf8mb4_bin` instead | MariaDB check in `verification.txt` |
+| DEF-13 | Visual check of the final screenshots | `main` had 0 px top padding on all pages: `.container` (class) overrode `main` (element) | Selector `main.container`; regression test T-39 (fails on the old CSS, checked) | T-39, `docs/evidence/final-local/` |
 | | Manual user test | *(to be filled)* | | |
 | | Launch checklist | *(to be filled)* | | |

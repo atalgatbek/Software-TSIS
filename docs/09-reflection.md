@@ -32,7 +32,7 @@ suggestion (an `ascii_bin` column) turned out to create a new error, so I correc
 When all 37 browser tests passed on the first run, we used mutation testing to prove that
 the tests can actually fail. I also saw that AI tools can make serious mistakes: our own
 mutation script reverted uncommitted work, and we found it only because we checked
-`git status`. The final state is 25 unit tests and 38 browser tests passing on SQLite and
+`git status`. The final state is 25 unit tests and 39 browser tests passing on SQLite and
 MySQL, with 0 serious accessibility violations.
 
 Personally, I checked the facts about me, the Kazakh and Russian texts, and the deployed

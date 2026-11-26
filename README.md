@@ -30,7 +30,7 @@ Requirements: PHP 8.1+ with `pdo_sqlite` (local tests) / `pdo_mysql` (server), N
 ```bash
 npm install          # dev tools only
 npm start            # http://127.0.0.1:8080  (public pages)
-npm test             # lint + 20 unit tests + 37 browser tests
+npm test             # lint + 25 unit tests + 39 browser tests
 ```
 
 To try the form and login locally, create a test database and start the server with it:
