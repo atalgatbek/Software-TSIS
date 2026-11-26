@@ -76,7 +76,7 @@ In scope:
 | FR-01 | The home page shows a short introduction, a timeline of my study path and a clearly visible language selector. | Must |
 | FR-02 | The Education page shows KBTU, the school (SITE), the major (Information Systems, 2024–2028) and my previous schools (School No. 32 Astana, grades 1–10; Zialy Urpaq school, grade 11; graduated 2024). | Must |
 | FR-03 | The Education page lists completed subjects with an accurate one-sentence description each, without grades. | Must |
-| FR-04 | The Projects & Skills page shows the Family Budget Tracker project (description, my role, stack, public GitHub link) and my technical skills. | Must |
+| FR-04 | The Projects & Skills page shows the Family Budget Tracker project (description, team context, stack, public GitHub link) and my technical skills. | Must |
 | FR-05 | The Interests page shows hobbies (basketball, football, esports) and study milestones. | Must |
 | FR-06 | The Plans page shows future study and career plans. | Must |
 | FR-07 | The Contact page shows public professional links (GitHub, LinkedIn) and a contact form (name, email, message) with server-side validation and localized error messages. Valid messages are stored in the database. | Must |
@@ -115,7 +115,7 @@ Acceptance criteria (AC) are referenced by tests in `06-testing.md`.
 - AC-02.2 Each listed subject has a description. No grades are shown.
 
 **US-03 (FR-04).** As a recruiter, I want to see a real project with a link, so that I can check the owner's skills.
-- AC-03.1 Family Budget Tracker is shown with description, role, tech stack and a working link to the public GitHub repository.
+- AC-03.1 Family Budget Tracker is shown with description, team context, tech stack and a working link to the public GitHub repository.
 - AC-03.2 Skills list contains SQL, Python, C++, Java, JavaScript.
 
 **US-04 (FR-05, FR-06).** As a visitor, I want to see interests and plans, so that I know the owner as a person.
@@ -191,3 +191,14 @@ Three short sprints (time-boxed), mapped to the teacher checkpoints.
 Definition of done for every backlog item: code committed with a meaningful message,
 tests pass (`npm test`), the item is linked to its requirement in the traceability table,
 and the text exists in all three languages.
+
+## 12. Requirements change log
+
+The baseline above was approved on 2026-11-26. Later changes are recorded here so the
+history stays traceable.
+
+| Date | Item | Change | Reason |
+|---|---|---|---|
+| 2026-11-26 | FR-04, AC-03.1 | "my role" → "team context" | The owner did not describe a specific role in the team project; writing one would be a false claim (risk R5). |
+| 2026-11-26 | NFR-05 | Added: usernames are lower-case ASCII; a second limit of 50 failed logins per username in 15 minutes; rate-limit keys are keyed hashes kept 24 h | Agentic code review findings R1–R4 (see `07-ai-workflow.md`). |
+| 2026-11-26 | NFR-01 | Desktop navigation from 1024 px (was 900 px in the wireframe) | The Kazakh menu did not fit at 900 px (defect DEF-02). |
