@@ -233,11 +233,15 @@ main {
     letter-spacing: 0.04em;
 }
 
+/* Mobile: brand and tools share the first row, the menu is below (order). The
+   HTML order is brand, menu, tools so that keyboard order matches the desktop
+   layout (review R7). */
 .header-tools {
     display: flex;
     align-items: center;
     gap: var(--space-2);
     margin-left: auto;
+    order: 2;
 }
 
 .lang-switch ul,
@@ -277,6 +281,14 @@ main {
 .lang-switch a[aria-current="true"] {
     background: var(--accent);
     color: var(--accent-contrast);
+}
+
+/* The switcher clips its children (overflow: hidden), so the focus ring is
+   drawn inside the link and in the text colour (review R5). */
+.lang-switch a:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: -4px;
+    border-radius: 999px;
 }
 
 .icon-button {
@@ -331,6 +343,7 @@ main {
 
 .site-nav {
     flex-basis: 100%;
+    order: 3;
 }
 
 .site-nav ul {
@@ -809,13 +822,13 @@ textarea[aria-invalid="true"] {
 
 /* 8. Motion ---------------------------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) {
-    .js .reveal {
+    .reveal-ready .reveal {
         opacity: 0;
         transform: translateY(14px);
         transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
-    .js .reveal.is-visible {
+    .reveal-ready .reveal.is-visible {
         opacity: 1;
         transform: none;
     }
@@ -858,12 +871,12 @@ textarea[aria-invalid="true"] {
 
     .site-nav {
         flex-basis: auto;
-        order: 2;
+        order: 0;
         margin-left: auto;
     }
 
     .header-tools {
-        order: 3;
+        order: 0;
         margin-left: 0;
     }
 
@@ -902,5 +915,20 @@ textarea[aria-invalid="true"] {
 @media (min-width: 1024px) and (max-width: 1199px) {
     .brand-name {
         display: none;
+    }
+}
+
+/* 10. Print: show all content, hide navigation controls (review R9). */
+@media print {
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .site-nav,
+    .header-tools,
+    .skip-link,
+    .form {
+        display: none !important;
     }
 }

@@ -50,9 +50,9 @@ $fullTitle = $pageKey === 'home' ? $siteName . ' — ' . $pageTitle : $pageTitle
     <link rel="alternate" hreflang="<?= View::e($code) ?>" href="<?= View::e($i18n->url($currentPath, $code)) ?>">
 <?php endforeach; ?>
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/css/main.css?v=1">
-    <script src="/assets/js/theme-init.js?v=1"></script>
-    <script src="/assets/js/main.js?v=1" defer></script>
+    <link rel="stylesheet" href="/assets/css/main.css?v=2">
+    <script src="/assets/js/theme-init.js?v=2"></script>
+    <script src="/assets/js/main.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main"><?= View::e($i18n->t('nav.skip')) ?></a>
@@ -62,6 +62,29 @@ $fullTitle = $pageKey === 'home' ? $siteName . ' — ' . $pageTitle : $pageTitle
             <span class="brand-mark" aria-hidden="true">TA</span>
             <span class="brand-name"><?= View::e($siteName) ?></span>
         </a>
+
+        <nav class="site-nav" id="site-nav" aria-label="<?= View::e($i18n->t('nav.primary')) ?>">
+            <ul>
+<?php foreach ($navItems as $key => $path): ?>
+                <li>
+                    <a href="<?= View::e($i18n->url($path)) ?>" <?= $key === $pageKey ? 'aria-current="page"' : '' ?>>
+                        <?= View::e($i18n->t("nav.$key")) ?>
+                    </a>
+                </li>
+<?php endforeach; ?>
+                <li class="nav-account">
+<?php if ($currentUser !== null): ?>
+                    <a href="<?= View::e($i18n->url('/private/')) ?>" <?= $pageKey === 'private' ? 'aria-current="page"' : '' ?>>
+                        <?= View::e($i18n->t('nav.private')) ?>
+                    </a>
+<?php else: ?>
+                    <a href="<?= View::e($i18n->url('/login.php')) ?>" <?= $pageKey === 'login' ? 'aria-current="page"' : '' ?>>
+                        <?= View::e($i18n->t('nav.login')) ?>
+                    </a>
+<?php endif; ?>
+                </li>
+            </ul>
+        </nav>
 
         <div class="header-tools">
             <nav class="lang-switch" aria-label="<?= View::e($i18n->t('nav.lang_label')) ?>">
@@ -100,29 +123,6 @@ $fullTitle = $pageKey === 'home' ? $siteName . ' — ' . $pageTitle : $pageTitle
                 </svg>
             </button>
         </div>
-
-        <nav class="site-nav" id="site-nav" aria-label="<?= View::e($i18n->t('nav.primary')) ?>">
-            <ul>
-<?php foreach ($navItems as $key => $path): ?>
-                <li>
-                    <a href="<?= View::e($i18n->url($path)) ?>" <?= $key === $pageKey ? 'aria-current="page"' : '' ?>>
-                        <?= View::e($i18n->t("nav.$key")) ?>
-                    </a>
-                </li>
-<?php endforeach; ?>
-                <li class="nav-account">
-<?php if ($currentUser !== null): ?>
-                    <a href="<?= View::e($i18n->url('/private/')) ?>" <?= $pageKey === 'private' ? 'aria-current="page"' : '' ?>>
-                        <?= View::e($i18n->t('nav.private')) ?>
-                    </a>
-<?php else: ?>
-                    <a href="<?= View::e($i18n->url('/login.php')) ?>" <?= $pageKey === 'login' ? 'aria-current="page"' : '' ?>>
-                        <?= View::e($i18n->t('nav.login')) ?>
-                    </a>
-<?php endif; ?>
-                </li>
-            </ul>
-        </nav>
     </div>
 </header>
 <main id="main" class="container" tabindex="-1">

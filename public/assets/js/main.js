@@ -24,8 +24,8 @@
         }
         var dark = currentTheme() === 'dark';
         // The label says what the button will do next.
+        // No aria-pressed: "Switch to light theme, pressed" would be contradictory (review R8).
         themeButton.setAttribute('aria-label', dark ? themeButton.dataset.labelLight : themeButton.dataset.labelDark);
-        themeButton.setAttribute('aria-pressed', dark ? 'true' : 'false');
         // Make the theme explicit so the sun/moon icon CSS matches the active theme.
         root.setAttribute('data-theme', currentTheme());
     }
@@ -62,7 +62,9 @@
         });
 
         document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+            // Only when focus is in the menu, not while typing in a form (review R8).
+            var inMenu = nav.contains(document.activeElement) || document.activeElement === menuButton;
+            if (event.key === 'Escape' && inMenu && menuButton.getAttribute('aria-expanded') === 'true') {
                 menuButton.setAttribute('aria-expanded', 'false');
                 nav.classList.remove('is-open');
                 menuButton.focus();
@@ -81,6 +83,8 @@
         return;
     }
 
+    // Sections are hidden only from here on, so a failed script never hides content (review R9).
+    root.classList.add('reveal-ready');
     var observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
             if (entry.isIntersecting) {
