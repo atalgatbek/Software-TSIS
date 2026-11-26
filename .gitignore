@@ -1,0 +1,20 @@
+# Secrets and private content: never in the public repository (risk R2)
+public/app/config.php
+public/app/private-content.php
+
+# Local / test data
+*.sqlite
+*.sqlite3
+.data/
+dist/
+test-results/
+playwright-report/
+
+# Dependencies
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

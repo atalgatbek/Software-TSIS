@@ -1,0 +1,9 @@
+# The app/ folder contains code, configuration, private content and SQL.
+# It must never be reachable from the web.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>
