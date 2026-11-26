@@ -212,6 +212,11 @@ with the assistant ends with a `Co-Authored-By` trailer, so AI involvement is vi
 
 ```
 git log --oneline   (oldest at the bottom)
+docs(T6): final local screenshots, updated test evidence and counts
+fix(T6): restore space above page headings (DEF-13)
+docs(T8): reflection draft and PDF report builder
+docs(T7): AI workflow log, context engineering and review decisions
+docs(T6): traceability table, test results, defect log and security review
 docs(T7): update UML to match the code (review R12)
 test(T7): regression tests for the review findings and MySQL test mode
 refactor(T7): single source for links and headers (review R10)
