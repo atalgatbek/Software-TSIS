@@ -1,0 +1,40 @@
+Software Engineering - TSIS #01 - Talgatbek Abilkhaiyr
+Personal website - demo information
+=======================================================
+
+Public HTTPS URL:
+    https://__________________.freedev.app
+
+Source repository:
+    https://github.com/atalgatbek/__________________
+
+Release:
+    tag v1.0.0
+    final commit: ________________________________________ (git rev-parse v1.0.0)
+    launch date:  2026-12-__
+
+Test credentials (the site has a login; this is a dedicated reviewer account,
+not a personal password, and it can only read the private area):
+    login page: https://__________________.freedev.app/login.php
+    username:   __________________
+    password:   __________________
+    role:       reviewer (sees CV, notes & plans, private contacts, drafts;
+                does NOT see visitor messages - those are owner-only)
+
+What to try:
+    1. Switch the language (ҚАЗ / РУС / ENG) on any page - you stay on the same page.
+    2. Theme button (moon/sun) in the header.
+    3. Contact page: send the form empty to see localized validation messages.
+    4. Log in with the reviewer account, open the private area, log out.
+
+Known limitations:
+    - Hosted on the InfinityFree free plan: no outgoing e-mail, so contact messages are
+      stored in the database and read by the owner in the private area.
+    - InfinityFree may show a short browser check page on the first visit
+      (needs JavaScript and cookies). Command-line tools may not pass it.
+    - Free hosting can be temporarily unavailable (provider outages / resource limits).
+    - Login rate limits use the visitor IP seen by the server; behind the host's proxy
+      several visitors may share one IP.
+    - setup.php (administrator tool) is English only and is removed after setup.
+    - Automated tests run locally in Chromium; Firefox, Safari and Edge were checked manually
+      (see docs/06-testing.md).
