@@ -1,0 +1,8 @@
+KILLED       CSRF check always passes
+KILLED       private area without login check
+KILLED       rate limit never blocks
+KILLED       reviewer can see messages
+KILLED       output not escaped
+KILLED       missing Kazakh translation
+KILLED       language cookie not saved
+KILLED       honeypot ignored

@@ -1,0 +1,21 @@
+{
+  "name": "tsis01-personal-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal website of Talgatbek Abilkhaiyr (KBTU) - Software Engineering TSIS #01",
+  "license": "MIT",
+  "scripts": {
+    "start": "php -S 127.0.0.1:8080 -t public tools/router.php",
+    "lint": "node tools/lint-php.mjs",
+    "test:unit": "php tests/php/run.php",
+    "test:e2e": "playwright test",
+    "test": "npm run lint && npm run test:unit && npm run test:e2e",
+    "report": "node tools/build-report.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "marked": "18.3.0",
+    "mermaid": "12.3.0"
+  }
+}
