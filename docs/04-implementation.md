@@ -55,7 +55,7 @@ exact messages (original language kept):
 
 ## 3. First usable output
 
-- Git tag **`v0.1-first-output`** — all public pages in three languages, contact form,
+- Git tag **`v0.1-first-output`** = commit **`913fcee`** — all public pages in three languages, contact form,
   login, private area, theme switcher, responsive layout.
 - Screenshots of that output: `docs/evidence/first-output/`.
 - The first local smoke test (all pages × 3 languages) returned 200, 303 (private → login),

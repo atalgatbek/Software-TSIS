@@ -80,5 +80,5 @@ submission/    04_Demo.txt template and submission checklist
 
 | Tag | Meaning |
 |---|---|
-| `v0.1-first-output` | First usable output of the AI coding assistant (T4 evidence) |
+| `v0.1-first-output` (commit `913fcee`) | First usable output of the AI coding assistant (T4 evidence) |
 | `v1.0.0` | Submitted release (after review, testing and deployment) |
