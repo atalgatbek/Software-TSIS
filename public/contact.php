@@ -28,15 +28,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             http_response_code(503);
             $formError = $i18n->t('contact.errors.unavailable');
         } else {
-            $limiter = new RateLimiter($db->pdo(), 3, 600, 'contact');
-            $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
-            if ($limiter->tooManyAttempts($ip)) {
+            // At most 3 stored messages per visitor address in 10 minutes.
+            $limiter = new RateLimiter($db->pdo(), 3, 600, 'contact', app_secret());
+            if (!$limiter->attempt(client_ip())) {
                 http_response_code(429);
                 $formError = $i18n->t('contact.errors.rate');
             } else {
                 (new MessageRepository($db->pdo()))
                     ->save($values['name'], $values['email'], $values['message'], $i18n->lang());
-                $limiter->hit($ip);
                 Csrf::rotate();
                 // Post/Redirect/Get: reloading the page does not send the message twice.
                 View::redirect($i18n->url('/contact.php') . '&sent=1');
@@ -45,12 +44,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-/** Attributes that connect a field with its error message. */
-$fieldAttrs = static function (string $field) use ($errors): string {
-    if (!isset($errors[$field])) {
-        return '';
+/**
+ * Attributes that connect a field with its hint and error message, so screen
+ * readers read both (review R6).
+ */
+$fieldAttrs = static function (string $field, array $hintIds = []) use ($errors): string {
+    $describedBy = $hintIds;
+    $invalid = '';
+    if (isset($errors[$field])) {
+        $describedBy[] = $field . '-error';
+        $invalid = ' aria-invalid="true"';
     }
-    return ' aria-invalid="true" aria-describedby="' . $field . '-error"';
+    return $invalid . ($describedBy === [] ? '' : ' aria-describedby="' . implode(' ', $describedBy) . '"');
 };
 
 require APP_ROOT . '/templates/header.php';
@@ -64,11 +69,11 @@ require APP_ROOT . '/templates/header.php';
     <h2 id="profiles-title"><?= View::e($i18n->t('contact.links_title')) ?></h2>
     <ul class="cards cards-2">
         <li class="card">
-            <h3><a class="card-link" href="https://github.com/atalgatbek" rel="me noopener">GitHub <span aria-hidden="true">↗</span></a></h3>
-            <p><?= View::e($i18n->t('contact.github_text')) ?> · github.com/atalgatbek</p>
+            <h3><a class="card-link" href="<?= View::e($site['profiles']['github']) ?>" rel="me noopener">GitHub <span aria-hidden="true">↗</span></a></h3>
+            <p><?= View::e($i18n->t('contact.github_text')) ?> · <?= View::e(preg_replace('#^https://#', '', $site['profiles']['github'])) ?></p>
         </li>
         <li class="card">
-            <h3><a class="card-link" href="https://www.linkedin.com/in/abilkhaiyr-talgatbek-7921103a2/" rel="me noopener">LinkedIn <span aria-hidden="true">↗</span></a></h3>
+            <h3><a class="card-link" href="<?= View::e($site['profiles']['linkedin']) ?>" rel="me noopener">LinkedIn <span aria-hidden="true">↗</span></a></h3>
             <p><?= View::e($i18n->t('contact.linkedin_text')) ?></p>
         </li>
     </ul>
@@ -111,7 +116,7 @@ require APP_ROOT . '/templates/header.php';
             <p class="field-hint" id="email-hint"><?= View::e($i18n->t('contact.email_hint')) ?></p>
             <input id="email" name="email" type="email" autocomplete="email" required
                    maxlength="<?= Validator::EMAIL_MAX ?>"
-                   value="<?= View::e($values['email']) ?>"<?= $fieldAttrs('email') ?>>
+                   value="<?= View::e($values['email']) ?>"<?= $fieldAttrs('email', ['email-hint']) ?>>
 <?php if (isset($errors['email'])): ?>
             <p class="field-error" id="email-error"><?= View::e($errors['email']) ?></p>
 <?php endif; ?>

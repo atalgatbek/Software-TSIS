@@ -16,6 +16,9 @@ return [
         'user' => '',
         'password' => '',
     ],
+    // Long random string (32+ characters). Used to hash usernames and IP addresses
+    // in the rate-limit table so they cannot be recovered. Never change it often.
+    'app_secret' => '',
     // Long random string. Needed once to open setup.php and create the accounts.
     // After setup, set it back to '' (empty) so setup.php is disabled.
     'setup_token' => '',

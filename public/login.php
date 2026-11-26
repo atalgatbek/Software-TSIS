@@ -27,22 +27,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = $i18n->t('login.error_unavailable');
     } else {
         $pdo = $db->pdo();
-        $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
         $userKey = mb_strtolower($username);
-        // Two limits: one per username + IP, and a wider one per username
-        // that also stops attacks spread over many IP addresses.
-        $perIp = new RateLimiter($pdo, 5, 900, 'login-ip');
-        $perUser = new RateLimiter($pdo, 20, 900, 'login-user');
+        $ipKey = $userKey . '|' . client_ip();
+        // Two limits: 5 per username + IP, and a wider one per username that also
+        // stops guessing spread over many IP addresses. The per-user limit is high
+        // (50) so that a stranger cannot easily lock the real owner out (review R3).
+        $perIp = new RateLimiter($pdo, 5, 900, 'login-ip', app_secret());
+        $perUser = new RateLimiter($pdo, 50, 900, 'login-user', app_secret());
 
-        if ($perIp->tooManyAttempts($userKey . '|' . $ip) || $perUser->tooManyAttempts($userKey)) {
+        // Record first, check second: parallel requests cannot slip through (review R2).
+        $allowed = $perIp->attempt($ipKey);
+        $allowed = $perUser->attempt($userKey) && $allowed;
+
+        if (!$allowed) {
             http_response_code(429);
             $error = $i18n->t('login.error_rate');
-        } elseif ((new Auth($pdo))->attempt($username, $password)) {
-            $perIp->clear($userKey . '|' . $ip);
+        } elseif (Auth::validUsername($username) && (new Auth($pdo))->attempt($username, $password)) {
+            // Usernames are plain ASCII only. MySQL would otherwise match "révièwer"
+            // to "reviewer" and every spelling would get its own counter (review R1).
+            $perIp->clear($ipKey);
             View::redirect($i18n->url('/private/'));
         } else {
-            $perIp->hit($userKey . '|' . $ip);
-            $perUser->hit($userKey);
             http_response_code(401);
             $error = $i18n->t('login.error_invalid');
         }

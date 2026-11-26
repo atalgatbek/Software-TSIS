@@ -20,8 +20,10 @@ final class MessageRepository
     }
 
     /** @return list<array{id:int|string, name:string, email:string, body:string, lang:string, created_at:int|string}> */
-    public function latest(int $limit = 50): array
+    public function latest(int $limit = 50, ?int $now = null): array
     {
+        // Enforce the 12-month promise even when no new message arrives (review R4).
+        $this->deleteOlderThan(self::RETENTION_DAYS, $now);
         $stmt = $this->pdo->prepare(
             'SELECT id, name, email, body, lang, created_at FROM messages ORDER BY created_at DESC, id DESC LIMIT ?'
         );

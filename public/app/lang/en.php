@@ -143,7 +143,6 @@ return [
         'skills_title' => 'Skills',
         'skills_languages' => 'Programming languages',
         'skills_tools' => 'Tools',
-        'skills_tools_list' => 'Git and GitHub',
         'this_site_title' => 'This website',
         'this_site_text' => 'Built for the Software Engineering course with an AI coding assistant: plain PHP, hand-written CSS, three languages, a real login and automated tests.',
     ],
@@ -210,11 +209,11 @@ return [
         'intro' => 'Last updated: 26 November 2026. This statement explains which data this website handles and why.',
         'sections' => [
             ['title' => 'What I publish about myself', 'text' => 'Only information I am comfortable sharing: my name, studies, schools, project, interests and plans. I do not publish my phone number, home address, ID numbers, grades or documents.'],
-            ['title' => 'Contact form', 'text' => 'When you send a message, your name, email address and message are stored in the website database. Only I can read them. They are used only to reply to you and are deleted after 12 months at the latest.'],
+            ['title' => 'Contact form', 'text' => 'When you send a message, your name, email address and message are stored in the website database. Only I can read them. They are used only to reply to you and are deleted after 12 months at the latest. To stop spam, a one-way coded form (keyed hash) of your IP address is kept for 24 hours.'],
             ['title' => 'Cookies', 'text' => 'The site uses only necessary cookies: "lang" remembers your language for one year, and a session cookie is used for the contact form and the login. Your light or dark theme choice is saved only in your browser. There are no advertising or analytics cookies.'],
             ['title' => 'Third parties', 'text' => 'The site does not use trackers, external fonts or social media widgets. The hosting provider InfinityFree processes technical server logs (such as IP addresses) to run the service.'],
             ['title' => 'Your rights', 'text' => 'You can ask me to show or delete a message you sent. Write to me through the contact form or LinkedIn.'],
-            ['title' => 'Private area', 'text' => 'Some content is only for logged-in users (the site owner and the course reviewer). It is protected by a password login and is not stored in the public source code.'],
+            ['title' => 'Private area', 'text' => 'Some content is only for logged-in users (the site owner and the course reviewer). It is protected by a password login and is not stored in the public source code. Failed login attempts are recorded as one-way coded usernames and IP addresses and deleted after 24 hours.'],
         ],
     ],
 

@@ -22,7 +22,6 @@ if ($token === '' || strlen($token) < 24) {
 
 $messages = [];
 $errors = [];
-$usernamePattern = '/^[a-z0-9._-]{3,40}$/';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!hash_equals($token, (string) ($_POST['setup_token'] ?? ''))) {
@@ -51,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'reviewer' => [(string) ($_POST['reviewer_username'] ?? ''), (string) ($_POST['reviewer_password'] ?? '')],
             ];
             foreach ($accounts as $role => [$name, $password]) {
-                if (!preg_match($usernamePattern, $name)) {
+                if (!Auth::validUsername($name)) {
                     $errors[] = "The $role username must be 3–40 characters: a–z, 0–9, dot, dash or underscore.";
                 }
                 if (strlen($password) < 12) {
@@ -78,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <title>Setup — Talgatbek Abilkhaiyr</title>
-    <link rel="stylesheet" href="/assets/css/main.css?v=1">
+    <link rel="stylesheet" href="/assets/css/main.css?v=2">
 </head>
 <body>
 <main id="main" class="container">

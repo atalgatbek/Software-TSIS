@@ -4,12 +4,17 @@
 
 CREATE TABLE IF NOT EXISTS users (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(40) NOT NULL UNIQUE,
+    -- utf8mb4_bin: exact, case- and accent-sensitive comparison (review R1).
+    -- Not ascii_bin as the reviewer suggested: with ascii_bin a non-ASCII
+    -- username in a query fails with "Illegal mix of collations" (HTTP 500).
+    username VARCHAR(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
     role VARCHAR(16) NOT NULL,
     created_at INT UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Rate-limit events. Despite the name it is shared by the login limits and the
+-- contact form limit (each uses its own scope inside the keyed hash).
 CREATE TABLE IF NOT EXISTS login_attempts (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
     key_hash CHAR(64) NOT NULL,

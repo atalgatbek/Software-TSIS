@@ -9,6 +9,8 @@ final class Auth
 {
     public const IDLE_TIMEOUT = 1800; // 30 minutes (NFR-05)
     public const ROLES = ['owner', 'reviewer'];
+    // ASCII only, lower case. Checked before every query; the MySQL column is utf8mb4_bin (review R1).
+    public const USERNAME_PATTERN = '/^[a-z0-9._-]{3,40}$/';
 
     // Hash of a random string. Used when the username does not exist, so the
     // response time is the same as for a wrong password (no user enumeration).
@@ -87,6 +89,11 @@ final class Auth
         session_destroy();
     }
 
+    public static function validUsername(string $username): bool
+    {
+        return preg_match(self::USERNAME_PATTERN, $username) === 1;
+    }
+
     public static function countUsers(PDO $pdo): int
     {
         return (int) $pdo->query('SELECT COUNT(*) FROM users')->fetchColumn();
@@ -96,6 +103,9 @@ final class Auth
     {
         if (!in_array($role, self::ROLES, true)) {
             throw new InvalidArgumentException('Unknown role');
+        }
+        if (!self::validUsername($username)) {
+            throw new InvalidArgumentException('Invalid username');
         }
         $pdo->prepare('INSERT INTO users (username, password_hash, role, created_at) VALUES (?, ?, ?, ?)')
             ->execute([$username, password_hash($password, PASSWORD_DEFAULT), $role, time()]);

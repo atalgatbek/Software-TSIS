@@ -41,7 +41,25 @@ function is_https(): bool
         || (($_SERVER['SERVER_PORT'] ?? '') === '443');
 }
 
-// --- Security headers (also set in .htaccess; PHP is the safe fallback) ---
+/**
+ * Client address used for rate limits. Only REMOTE_ADDR is used: forwarded
+ * headers (X-Forwarded-For) can be faked by visitors and we do not know the
+ * host's proxy addresses (review R3, suggestion rejected in part). IPv6
+ * addresses are grouped by /64, because one user usually controls a whole /64.
+ */
+function client_ip(): string
+{
+    return RateLimiter::normalizeIp((string) ($_SERVER['REMOTE_ADDR'] ?? ''));
+}
+
+/** Secret for keyed hashes (RateLimiter). Set 'app_secret' in config.php. */
+function app_secret(): string
+{
+    return (string) ($GLOBALS['config']['app_secret'] ?? '');
+}
+
+// --- Security headers (PHP is the single source for pages; review R10) ----
+header_remove('X-Powered-By');
 header('Content-Type: text/html; charset=UTF-8');
 header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
     . "form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'");
@@ -68,6 +86,9 @@ if (I18n::isSupported($queryLang) && ($_COOKIE[I18n::COOKIE] ?? null) !== $query
 $i18n = new I18n($lang, APP_ROOT . '/lang');
 header('Content-Language: ' . $i18n->lang());
 
+// --- Language-independent site data (links, skills, hobbies) -------------
+$site = require APP_ROOT . '/site.php';
+
 // --- Database (connects only when a page asks for it) ---------------------
 $db = new Db($config['db'] ?? null);
 
@@ -85,6 +106,8 @@ function start_session(): void
     ini_set('session.use_strict_mode', '1');
     ini_set('session.use_only_cookies', '1');
     ini_set('session.cookie_httponly', '1');
+    // Keep server-side session data at least as long as the idle timeout (review R11).
+    ini_set('session.gc_maxlifetime', (string) Auth::IDLE_TIMEOUT);
     session_name('ta_session');
     session_set_cookie_params([
         'lifetime' => 0,
@@ -111,13 +134,12 @@ function no_store(): void
 }
 
 // --- Friendly error page instead of a stack trace (NFR-08) ----------------
-set_exception_handler(static function (Throwable $e) use ($i18n): void {
+set_exception_handler(static function (Throwable $e) use ($i18n, $site): void {
     error_log('Unhandled: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
     if (!headers_sent()) {
         http_response_code(500);
     }
     $pageKey = 'error';
-    $GLOBALS['i18n'] = $i18n;
     require APP_ROOT . '/templates/header.php';
     echo '<h1>' . View::e($i18n->t('error.h1')) . '</h1><p>' . View::e($i18n->t('error.text')) . '</p>';
     echo '<p><a class="button" href="' . View::e($i18n->url('/')) . '">' . View::e($i18n->t('error.back')) . '</a></p>';
