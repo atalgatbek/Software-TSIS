@@ -1,0 +1,42 @@
+sequenceDiagram
+    actor U as User (browser)
+    participant A as Apache (.htaccess)
+    participant L as login.php
+    participant C as Csrf
+    participant R as RateLimiter
+    participant AU as Auth
+    participant DB as MySQL
+    participant P as private/index.php
+
+    U->>A: GET /login.php?lang=en (HTTPS)
+    A->>L: forward
+    L->>C: token()
+    C-->>L: random token (stored in session)
+    L-->>U: login form + hidden token
+    U->>A: POST username, password, token
+    A->>L: forward
+    L->>C: verify(token)
+    alt token invalid
+        L-->>U: 400 "Session expired, try again"
+    end
+    L->>R: tooManyAttempts(username, ip)
+    R->>DB: COUNT failed attempts in last 15 min
+    alt 5 or more
+        L-->>U: 429 "Too many attempts. Try later"
+    end
+    L->>AU: attempt(username, password)
+    AU->>DB: SELECT id, password_hash, role WHERE username = ?
+    AU->>AU: password_verify()
+    alt wrong credentials
+        AU-->>L: false
+        L->>R: hit(username, ip)
+        L-->>U: 401 "Wrong username or password"
+    else correct
+        AU->>AU: session_regenerate_id(true), store user id + role
+        L->>R: clear(username, ip)
+        L-->>U: 303 redirect to /private/
+        U->>P: GET /private/ (session cookie)
+        P->>AU: requireLogin()
+        AU-->>P: user (role)
+        P-->>U: private content (messages only if role = owner)
+    end

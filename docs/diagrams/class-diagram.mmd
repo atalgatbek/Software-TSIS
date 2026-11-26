@@ -1,0 +1,56 @@
+classDiagram
+    class Bootstrap {
+        +config array
+        +startSession()
+        +sendSecurityHeaders()
+    }
+    class I18n {
+        -string lang
+        -array strings
+        +SUPPORTED$ = [kk, ru, en]
+        +resolve(query, cookie, acceptLanguage) string
+        +t(key, params) string
+        +lang() string
+        +urlFor(path, lang) string
+    }
+    class Db {
+        -PDO pdo
+        +connect(config) PDO
+        +available() bool
+    }
+    class Csrf {
+        +token() string
+        +verify(token) bool
+    }
+    class Auth {
+        +attempt(username, password) bool
+        +user() array|null
+        +requireLogin()
+        +isOwner() bool
+        +logout()
+    }
+    class RateLimiter {
+        +tooManyAttempts(key) bool
+        +hit(key)
+        +clear(key)
+    }
+    class Validator {
+        +contact(input, i18n) array errors
+    }
+    class MessageRepository {
+        +save(name, email, body)
+        +latest(limit) array
+        +deleteOlderThan(months)
+    }
+    class View {
+        +e(value) string
+        +render(template, vars)
+    }
+    Bootstrap --> I18n
+    Bootstrap --> Db
+    Auth --> Db
+    Auth --> RateLimiter
+    RateLimiter --> Db
+    MessageRepository --> Db
+    Validator --> I18n
+    View --> I18n
