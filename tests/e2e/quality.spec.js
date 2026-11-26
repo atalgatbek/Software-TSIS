@@ -111,7 +111,7 @@ test('T-35 all internal links on all pages work (AC-11.4)', async ({ page, reque
         const response = await request.get(href);
         expect(response.status(), href).toBe(200);
     }
-    for (const asset of ['/assets/css/main.css?v=2', '/assets/js/main.js?v=2', '/assets/js/theme-init.js?v=2', '/assets/img/favicon.svg']) {
+    for (const asset of ['/assets/css/main.css?v=3', '/assets/js/main.js?v=3', '/assets/js/theme-init.js?v=3', '/assets/img/favicon.svg']) {
         expect((await request.get(asset)).status(), asset).toBe(200);
     }
     expect(seen.size).toBeGreaterThan(20);

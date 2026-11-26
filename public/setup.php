@@ -77,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <title>Setup — Talgatbek Abilkhaiyr</title>
-    <link rel="stylesheet" href="/assets/css/main.css?v=2">
+    <link rel="stylesheet" href="/assets/css/main.css?v=3">
 </head>
 <body>
 <main id="main" class="container">

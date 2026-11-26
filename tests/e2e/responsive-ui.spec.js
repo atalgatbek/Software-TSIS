@@ -104,3 +104,16 @@ test('T-15 every page is under 100 KB (HTML + CSS + JS) (NFR-06)', async ({ page
         expect(bytes, `${path} weighs ${bytes} bytes`).toBeLessThan(100 * 1024);
     }
 });
+
+test('T-39 every page has space between the header and the first heading (DEF-13)', async ({ page }) => {
+    for (const width of [390, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        for (const { path } of PAGES) {
+            await page.goto(`${path}?lang=ru`);
+            const gap = await page.evaluate(() =>
+                document.querySelector('main h1').getBoundingClientRect().top
+                - document.querySelector('.site-header').getBoundingClientRect().bottom);
+            expect(gap, `${path} at ${width}px`).toBeGreaterThanOrEqual(24);
+        }
+    }
+});

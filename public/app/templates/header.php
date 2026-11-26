@@ -50,9 +50,9 @@ $fullTitle = $pageKey === 'home' ? $siteName . ' — ' . $pageTitle : $pageTitle
     <link rel="alternate" hreflang="<?= View::e($code) ?>" href="<?= View::e($i18n->url($currentPath, $code)) ?>">
 <?php endforeach; ?>
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/css/main.css?v=2">
-    <script src="/assets/js/theme-init.js?v=2"></script>
-    <script src="/assets/js/main.js?v=2" defer></script>
+    <link rel="stylesheet" href="/assets/css/main.css?v=3">
+    <script src="/assets/js/theme-init.js?v=3"></script>
+    <script src="/assets/js/main.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main"><?= View::e($i18n->t('nav.skip')) ?></a>
