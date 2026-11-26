@@ -3,7 +3,6 @@ declare(strict_types=1);
 require __DIR__ . '/app/bootstrap.php';
 
 $pageKey = 'projects';
-$languages = ['SQL', 'Python', 'C++', 'Java', 'JavaScript'];
 require APP_ROOT . '/templates/header.php';
 ?>
 <header class="page-header reveal">
@@ -28,7 +27,7 @@ require APP_ROOT . '/templates/header.php';
         <p><?= View::e($i18n->t('projects.stack')) ?></p>
 
         <p>
-            <a class="button" href="https://github.com/atalgatbek/Family-Budget-Tracker" rel="noopener">
+            <a class="button" href="<?= View::e($site['project_url']) ?>" rel="noopener">
                 <?= View::e($i18n->t('projects.link')) ?> <span aria-hidden="true">↗</span>
             </a>
         </p>
@@ -39,13 +38,15 @@ require APP_ROOT . '/templates/header.php';
     <h2 id="skills-title"><?= View::e($i18n->t('projects.skills_title')) ?></h2>
     <h3><?= View::e($i18n->t('projects.skills_languages')) ?></h3>
     <ul class="tags">
-<?php foreach ($languages as $language): ?>
+<?php foreach ($site['skills'] as $language): ?>
         <li><?= View::e($language) ?></li>
 <?php endforeach; ?>
     </ul>
     <h3><?= View::e($i18n->t('projects.skills_tools')) ?></h3>
     <ul class="tags">
-        <li><?= View::e($i18n->t('projects.skills_tools_list')) ?></li>
+<?php foreach ($site['tools'] as $tool): ?>
+        <li><?= View::e($tool) ?></li>
+<?php endforeach; ?>
     </ul>
 </section>
 

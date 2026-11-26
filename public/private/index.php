@@ -49,10 +49,8 @@ if ($isOwner) {
     }
 }
 
-$sections = ['cv', 'notes', 'contacts', 'drafts'];
-if ($isOwner) {
-    $sections[] = 'messages';
-}
+$contentSections = ['cv', 'notes', 'contacts', 'drafts'];
+$sections = $isOwner ? [...$contentSections, 'messages'] : $contentSections;
 
 require APP_ROOT . '/templates/header.php';
 ?>
@@ -83,7 +81,7 @@ require APP_ROOT . '/templates/header.php';
     </ul>
 </nav>
 
-<?php foreach (['cv', 'notes', 'contacts', 'drafts'] as $section): ?>
+<?php foreach ($contentSections as $section): ?>
 <section class="section panel" id="<?= View::e($section) ?>" aria-labelledby="<?= View::e($section) ?>-title">
     <h2 id="<?= View::e($section) ?>-title"><?= View::e($i18n->t("private.$section")) ?></h2>
 <?php foreach ($pick($content[$section] ?? []) as $block): ?>

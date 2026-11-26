@@ -25,10 +25,12 @@ ErrorDocument 404 /404.php
     </IfModule>
 </FilesMatch>
 
+# Security headers for PHP pages are sent by app/bootstrap.php (one source,
+# no duplicates - review R10). Static files only need nosniff here.
 <IfModule mod_headers.c>
-    Header always set X-Content-Type-Options "nosniff"
-    Header always set X-Frame-Options "DENY"
-    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    <FilesMatch "\.(css|js|svg)$">
+        Header set X-Content-Type-Options "nosniff"
+    </FilesMatch>
 </IfModule>
 
 # Cache static assets for a week (NFR-06).

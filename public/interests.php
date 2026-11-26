@@ -3,12 +3,6 @@ declare(strict_types=1);
 require __DIR__ . '/app/bootstrap.php';
 
 $pageKey = 'interests';
-// Proper names are the same in every language.
-$hobbies = [
-    'basketball' => ['teams' => ['Golden State Warriors'], 'players' => ['Stephen Curry', 'Kyrie Irving']],
-    'football' => ['teams' => ['FC Barcelona', 'Como 1907'], 'players' => ['Lionel Messi', 'Pedri']],
-    'esports' => ['teams' => ['FURIA'], 'players' => ['molodoy']],
-];
 require APP_ROOT . '/templates/header.php';
 ?>
 <header class="page-header reveal">
@@ -19,7 +13,7 @@ require APP_ROOT . '/templates/header.php';
 <section class="section reveal" aria-labelledby="hobbies-title">
     <h2 id="hobbies-title"><?= View::e($i18n->t('interests.hobbies_title')) ?></h2>
     <ul class="cards cards-3">
-<?php foreach ($hobbies as $key => $hobby): ?>
+<?php foreach ($site['hobbies'] as $key => $hobby): ?>
         <li class="card">
             <h3><?= View::e($i18n->t("interests.$key")) ?></h3>
             <dl class="facts facts-compact">
