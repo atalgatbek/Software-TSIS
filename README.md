@@ -5,6 +5,7 @@ Personal website of an Information Systems student at **Kazakh-British Technical
 vibe-coding workflow for the Software Engineering course (TSIS #01).
 
 - **Live site:** `https://<your-subdomain>.freedev.app` *(fill in after deployment)*
+- **Repository:** https://github.com/atalgatbek/software-tsis
 - **Languages:** Қазақша · Русский · English
 - **Stack:** plain PHP 8, MySQL, hand-written CSS, a little vanilla JavaScript. No framework,
   no CDN, no third-party runtime code.

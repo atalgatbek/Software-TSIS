@@ -97,7 +97,7 @@ Fill in after the launch (also goes into `submission/04_Demo.txt`).
 | Item | Value |
 |---|---|
 | Public URL | `https://…………….freedev.app` |
-| Repository | `https://github.com/atalgatbek/…………………` |
+| Repository | `https://github.com/atalgatbek/software-tsis` |
 | Release tag | `v1.0.0` |
 | Final commit identifier | `git rev-parse v1.0.0` → `…………………` |
 | Launch date | 2026-12-.. |
