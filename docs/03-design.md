@@ -148,24 +148,24 @@ sequenceDiagram
     alt token invalid
         L-->>U: 400 "Session expired, try again"
     end
-    L->>R: tooManyAttempts(username, ip)
-    R->>DB: COUNT failed attempts in last 15 min
-    alt 5 or more
+    Note over L,R: record FIRST, count second (review R2)
+    L->>R: attempt(username|ip) and attempt(username)
+    R->>DB: INSERT event (HMAC key), COUNT events in last 15 min
+    alt more than 5 per user+IP or 50 per user
         L-->>U: 429 "Too many attempts. Try later"
     end
-    L->>AU: attempt(username, password)
-    AU->>DB: SELECT id, password_hash, role WHERE username = ?
+    L->>AU: validUsername() then attempt(username, password)
+    AU->>DB: SELECT id, password_hash, role WHERE username = ? (utf8mb4_bin)
     AU->>AU: password_verify()
-    alt wrong credentials
+    alt wrong credentials or invalid username
         AU-->>L: false
-        L->>R: hit(username, ip)
         L-->>U: 401 "Wrong username or password"
     else correct
         AU->>AU: session_regenerate_id(true), store user id + role
-        L->>R: clear(username, ip)
+        L->>R: clear(username|ip)
         L-->>U: 303 redirect to /private/
         U->>P: GET /private/ (session cookie)
-        P->>AU: requireLogin()
+        P->>AU: user() - idle timeout 30 min
         AU-->>P: user (role)
         P-->>U: private content (messages only if role = owner)
     end
@@ -173,65 +173,91 @@ sequenceDiagram
 
 ### 3.2 Class diagram — server-side components
 
+Updated after the agentic review (finding R12): the first version showed methods that did not
+exist (`urlFor`, `View::render`) and a wrong dependency (`Auth --> RateLimiter`). The diagram now
+matches the code; pages are shown as `<<page>>` because they use the classes directly.
+
 Source: `docs/diagrams/class-diagram.mmd`
 
 ```mermaid
 classDiagram
-    class Bootstrap {
-        +config array
-        +startSession()
-        +sendSecurityHeaders()
-    }
     class I18n {
-        -string lang
-        -array strings
         +SUPPORTED$ = [kk, ru, en]
-        +resolve(query, cookie, acceptLanguage) string
-        +t(key, params) string
+        +resolve(query, cookie, acceptLanguage)$ string
         +lang() string
-        +urlFor(path, lang) string
+        +t(key, params) string
+        +list(key) array
+        +url(path, lang) string
+        +flatten(data)$ array
     }
     class Db {
-        -PDO pdo
-        +connect(config) PDO
         +available() bool
+        +pdo() PDO
+        +driver() string
     }
     class Csrf {
-        +token() string
-        +verify(token) bool
+        +token()$ string
+        +verify(token)$ bool
+        +rotate()$
     }
     class Auth {
+        +IDLE_TIMEOUT$ = 1800
+        +USERNAME_PATTERN$
         +attempt(username, password) bool
-        +user() array|null
-        +requireLogin()
-        +isOwner() bool
-        +logout()
+        +user(now)$ array
+        +isOwner()$ bool
+        +logout()$
+        +validUsername(name)$ bool
+        +createUser(pdo, name, password, role)$
     }
     class RateLimiter {
-        +tooManyAttempts(key) bool
-        +hit(key)
+        -scope string
+        -secret string
+        +attempt(key, now) bool
         +clear(key)
+        +normalizeIp(ip)$ string
     }
     class Validator {
-        +contact(input, i18n) array errors
+        +cleanContact(input)$ array
+        +contact(data, i18n)$ array
     }
     class MessageRepository {
-        +save(name, email, body)
-        +latest(limit) array
-        +deleteOlderThan(months)
+        +RETENTION_DAYS$ = 365
+        +save(name, email, body, lang)
+        +latest(limit, now) array
+        +delete(id)
+        +deleteOlderThan(days, now)
     }
     class View {
-        +e(value) string
-        +render(template, vars)
+        +e(value)$ string
+        +redirect(url, status)$
     }
-    Bootstrap --> I18n
-    Bootstrap --> Db
-    Auth --> Db
-    Auth --> RateLimiter
-    RateLimiter --> Db
-    MessageRepository --> Db
+    class LoginPage {
+        <<page>>
+        login.php
+    }
+    class ContactPage {
+        <<page>>
+        contact.php
+    }
+    class PrivatePage {
+        <<page>>
+        private/index.php
+    }
+    LoginPage --> Csrf
+    LoginPage --> RateLimiter
+    LoginPage --> Auth
+    ContactPage --> Csrf
+    ContactPage --> Validator
+    ContactPage --> RateLimiter
+    ContactPage --> MessageRepository
+    PrivatePage --> Auth
+    PrivatePage --> MessageRepository
+    LoginPage ..> Db
+    ContactPage ..> Db
+    PrivatePage ..> Db
     Validator --> I18n
-    View --> I18n
+    Auth ..> Csrf : rotate after login
 ```
 
 ## 4. Architecture
@@ -253,6 +279,7 @@ public/                 ← uploaded to InfinityFree "htdocs"
     ├── config.php      secrets (git-ignored); config.example.php is committed
     ├── private-content.php  private area texts (git-ignored); *.example.php committed
     ├── lang/kk.php ru.php en.php   all public texts (content separate from templates)
+    ├── site.php        language-independent data: profile links, skills, hobbies
     ├── lib/*.php       I18n, Db, Csrf, Auth, RateLimiter, Validator, MessageRepository, View
     ├── templates/      header.php, footer.php
     └── sql/            schema.mysql.sql, schema.sqlite.sql
@@ -293,7 +320,7 @@ shown.
 | Private-area texts | `app/private-content.php` (git-ignored, uploaded manually) | Never in the public repo. |
 | Secrets (DB password, setup token) | `app/config.php` (git-ignored) | Never in the repo. |
 | Users (username, password hash, role) | MySQL `users` | Hashes only, server-side. |
-| Failed logins | MySQL `login_attempts` | Rate limiting across requests. |
+| Rate-limit events (login and contact form, HMAC keys only, kept 24 h) | MySQL `login_attempts` | Rate limiting across requests. The table name is historical; renaming was rejected in the review (R12). |
 | Contact messages | MySQL `messages` | Owner reads them in the private area. |
 | Login state | PHP session (server) + session cookie | Standard, revocable on logout. |
 | Language choice | Cookie `lang` | Needed by the server to render the right language. |

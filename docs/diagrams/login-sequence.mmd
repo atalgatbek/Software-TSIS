@@ -19,24 +19,24 @@ sequenceDiagram
     alt token invalid
         L-->>U: 400 "Session expired, try again"
     end
-    L->>R: tooManyAttempts(username, ip)
-    R->>DB: COUNT failed attempts in last 15 min
-    alt 5 or more
+    Note over L,R: record FIRST, count second (review R2)
+    L->>R: attempt(username|ip) and attempt(username)
+    R->>DB: INSERT event (HMAC key), COUNT events in last 15 min
+    alt more than 5 per user+IP or 50 per user
         L-->>U: 429 "Too many attempts. Try later"
     end
-    L->>AU: attempt(username, password)
-    AU->>DB: SELECT id, password_hash, role WHERE username = ?
+    L->>AU: validUsername() then attempt(username, password)
+    AU->>DB: SELECT id, password_hash, role WHERE username = ? (utf8mb4_bin)
     AU->>AU: password_verify()
-    alt wrong credentials
+    alt wrong credentials or invalid username
         AU-->>L: false
-        L->>R: hit(username, ip)
         L-->>U: 401 "Wrong username or password"
     else correct
         AU->>AU: session_regenerate_id(true), store user id + role
-        L->>R: clear(username, ip)
+        L->>R: clear(username|ip)
         L-->>U: 303 redirect to /private/
         U->>P: GET /private/ (session cookie)
-        P->>AU: requireLogin()
+        P->>AU: user() - idle timeout 30 min
         AU-->>P: user (role)
         P-->>U: private content (messages only if role = owner)
     end

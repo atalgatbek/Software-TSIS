@@ -1,56 +1,78 @@
 classDiagram
-    class Bootstrap {
-        +config array
-        +startSession()
-        +sendSecurityHeaders()
-    }
     class I18n {
-        -string lang
-        -array strings
         +SUPPORTED$ = [kk, ru, en]
-        +resolve(query, cookie, acceptLanguage) string
-        +t(key, params) string
+        +resolve(query, cookie, acceptLanguage)$ string
         +lang() string
-        +urlFor(path, lang) string
+        +t(key, params) string
+        +list(key) array
+        +url(path, lang) string
+        +flatten(data)$ array
     }
     class Db {
-        -PDO pdo
-        +connect(config) PDO
         +available() bool
+        +pdo() PDO
+        +driver() string
     }
     class Csrf {
-        +token() string
-        +verify(token) bool
+        +token()$ string
+        +verify(token)$ bool
+        +rotate()$
     }
     class Auth {
+        +IDLE_TIMEOUT$ = 1800
+        +USERNAME_PATTERN$
         +attempt(username, password) bool
-        +user() array|null
-        +requireLogin()
-        +isOwner() bool
-        +logout()
+        +user(now)$ array
+        +isOwner()$ bool
+        +logout()$
+        +validUsername(name)$ bool
+        +createUser(pdo, name, password, role)$
     }
     class RateLimiter {
-        +tooManyAttempts(key) bool
-        +hit(key)
+        -scope string
+        -secret string
+        +attempt(key, now) bool
         +clear(key)
+        +normalizeIp(ip)$ string
     }
     class Validator {
-        +contact(input, i18n) array errors
+        +cleanContact(input)$ array
+        +contact(data, i18n)$ array
     }
     class MessageRepository {
-        +save(name, email, body)
-        +latest(limit) array
-        +deleteOlderThan(months)
+        +RETENTION_DAYS$ = 365
+        +save(name, email, body, lang)
+        +latest(limit, now) array
+        +delete(id)
+        +deleteOlderThan(days, now)
     }
     class View {
-        +e(value) string
-        +render(template, vars)
+        +e(value)$ string
+        +redirect(url, status)$
     }
-    Bootstrap --> I18n
-    Bootstrap --> Db
-    Auth --> Db
-    Auth --> RateLimiter
-    RateLimiter --> Db
-    MessageRepository --> Db
+    class LoginPage {
+        <<page>>
+        login.php
+    }
+    class ContactPage {
+        <<page>>
+        contact.php
+    }
+    class PrivatePage {
+        <<page>>
+        private/index.php
+    }
+    LoginPage --> Csrf
+    LoginPage --> RateLimiter
+    LoginPage --> Auth
+    ContactPage --> Csrf
+    ContactPage --> Validator
+    ContactPage --> RateLimiter
+    ContactPage --> MessageRepository
+    PrivatePage --> Auth
+    PrivatePage --> MessageRepository
+    LoginPage ..> Db
+    ContactPage ..> Db
+    PrivatePage ..> Db
     Validator --> I18n
-    View --> I18n
+    Auth ..> Csrf : rotate after login
