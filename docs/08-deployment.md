@@ -84,7 +84,7 @@ Do this on the **deployed** site, on a computer and on a phone. Put screenshots 
 | L-11 | Log out, press Back, reload | Redirected to login | ☐ |
 | L-12 | Wrong password 6 times (use a fake username) | "Too many failed attempts" | ☐ |
 | L-13 | Open `https://<subdomain>/app/config.php` and `/app/private-content.php` | 403 Forbidden (no content) | ☐ |
-| L-14 | Open `https://<subdomain>/setup.php` | 404 (setup disabled and deleted) | ☐ |
+| L-14 | Open `https://<subdomain>/setup.php` | 404 (setup disabled and deleted) | ✅ 2026-11-28 — localized 404 (`launch/04-setup-disabled-404-kk.png`) |
 | L-15 | Open `https://<subdomain>/abc` | Localized 404 page | ☐ |
 | L-16 | Phone (real device): menu button, language switch, form, no sideways scrolling | Works | ☐ |
 | L-17 | securityheaders.com or browser DevTools → Network → Response headers | CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy present | ☐ |
@@ -105,7 +105,19 @@ Fill in after the launch (also goes into `submission/04_Demo.txt`).
 
 To create the tag after the last change: `git tag -a v1.0.0 -m "Submitted release" && git push origin v1.0.0`.
 
-## 4. Known hosting limitations (InfinityFree free plan)
+## 4. Deployment log (2026-11-28)
+
+| Step | Result | Evidence |
+|---|---|---|
+| Hosting account `if0_43556544`, subdomain `talgatbekabilkhaiyr.freedev.app` | Active | — |
+| SSL | Free subdomains are protected automatically by a system-wide certificate (no custom certificate possible) | InfinityFree message |
+| First visits | `ERR_CONNECTION_TIMED_OUT`: the owner's DNS still returned an old IP (199.59.243.225). Fixed by flushing the DNS cache and switching DNS to 1.1.1.1 / 8.8.8.8 | `launch/02-dns-lookup-old-ip.png` |
+| Upload | `htdocs-upload.zip` via Upload & Unzip; `config.php` and `private-content.php` into `htdocs/app/` | `launch/01-files-uploaded-htdocs-app.png` |
+| `setup.php`, first try | "Cannot connect to the database": the database name in `config.php` was the panel's placeholder `if0_…_XXX`, not the real `if0_…_site` (DEF-14) | — |
+| `setup.php`, second try | Tables ready, owner and reviewer accounts created | `launch/03-setup-accounts-created.png` |
+| Setup disabled | `setup_token` emptied, `setup.php` deleted → 404 | `launch/04-setup-disabled-404-kk.png` |
+
+## 5. Known hosting limitations (InfinityFree free plan)
 
 - **No outgoing email** from PHP is guaranteed → the contact form stores messages in the
   database; the owner reads them in the private area (no email notification).

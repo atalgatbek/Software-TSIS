@@ -230,5 +230,7 @@ provider can read the server files.
 | DEF-11 | Agentic review R6, R8, R9 | Hint not announced; contradictory `aria-pressed`; content hidden if JS fails | See `07-ai-workflow.md` | T-16, T-11, T-14 |
 | DEF-12 | Own verification of review R1 | Reviewer's `ascii_bin` column caused "Illegal mix of collations" (HTTP 500) for non-ASCII input | `utf8mb4_bin` instead | MariaDB check in `verification.txt` |
 | DEF-13 | Visual check of the final screenshots | `main` had 0 px top padding on all pages: `.container` (class) overrode `main` (element) | Selector `main.container`; regression test T-39 (fails on the old CSS, checked) | T-39, `docs/evidence/final-local/` |
+| DEF-14 | Deployment (`setup.php` error message) | `config.php` used the placeholder database name shown by the panel (`if0_…_XXX`) instead of the real one | Real name `if0_…_site` entered; graceful error message helped to find it quickly | `docs/08-deployment.md` §4 |
+| DEF-15 | Owner, checking the live site | Kazakh first name misspelled by the AI (Әбілқайыр instead of Әбілхайыр) | Corrected in `kk.php`, T-04 updated | `docs/05-multilingual-accessibility.md` §5 |
 | | Manual user test | *(to be filled)* | | |
 | | Launch checklist | *(to be filled)* | | |
