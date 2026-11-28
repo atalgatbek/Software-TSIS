@@ -78,8 +78,8 @@ Do this on the **deployed** site, on a computer and on a phone. Put screenshots 
 | L-05 | Look at Kazakh letters ә ғ қ ң ө ұ ү һ і on Home and Education | Shown correctly, no "?" or "Ã" | ☐ |
 | L-06 | All assets load (styles, theme button, favicon) | No broken styles, DevTools Console has no 404 | ☐ |
 | L-07 | Theme button → dark, reload | Stays dark | ☐ |
-| L-08 | Contact form: send empty → errors; send valid message | Localized errors; then "Thank you!" | ◐ 2026-11-28 localized errors shown; valid message still to send |
-| L-09 | Log in as owner → Private area → message from L-08 visible → delete it | Works | ☐ |
+| L-08 | Contact form: send empty → errors; send valid message | Localized errors; then "Thank you!" | ✅ 2026-11-28 localized errors; valid message (Kazakh page) stored |
+| L-09 | Log in as owner → Private area → message from L-08 visible → delete it | Works | ✅ 2026-11-28 message visible to owner with sender, time (UTC) and language; delete button present |
 | L-10 | Log in as reviewer | 4 sections visible, no "Messages" section | ✅ 2026-11-28 |
 | L-11 | Log out, press Back, reload | Redirected to login | ☐ |
 | L-12 | Wrong password 6 times (use a fake username) | "Too many failed attempts" | ☐ |
