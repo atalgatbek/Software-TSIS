@@ -212,6 +212,18 @@ with the assistant ends with a `Co-Authored-By` trailer, so AI involvement is vi
 
 ```
 git log --oneline   (oldest at the bottom)
+docs(T6): manual user test with another person and browser checks
+docs(T8): public-page launch screenshots (owner approved)
+docs(T8): reflection and owner's AI evaluation from the owner's answers
+docs(T8): contact form works end-to-end on the live site (L-08, L-09)
+docs(T8): record passed launch checks (HTTPS, 403 on app/, roles, phone)
+docs(T8): deployment log and first launch evidence
+fix(T5): correct Kazakh spelling of the first name (Әбілхайыр)
+docs(T8): record the InfinityFree subdomain
+docs(T5): record the owner's translation review (no corrections)
+docs(T4): name the commit of the first usable output next to the tag
+docs(T8): add the public repository link
+docs(T7): refresh commit history listing
 docs(T6): final local screenshots, updated test evidence and counts
 fix(T6): restore space above page headings (DEF-13)
 docs(T8): reflection draft and PDF report builder
