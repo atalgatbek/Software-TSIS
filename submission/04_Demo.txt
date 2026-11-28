@@ -3,7 +3,7 @@ Personal website - demo information
 =======================================================
 
 Public HTTPS URL:
-    https://__________________.freedev.app
+    https://talgatbekabilkhaiyr.freedev.app
 
 Source repository:
     https://github.com/atalgatbek/software-tsis
@@ -15,7 +15,7 @@ Release:
 
 Test credentials (the site has a login; this is a dedicated reviewer account,
 not a personal password, and it can only read the private area):
-    login page: https://__________________.freedev.app/login.php
+    login page: https://talgatbekabilkhaiyr.freedev.app/login.php
     username:   __________________
     password:   __________________
     role:       reviewer (sees CV, notes & plans, private contacts, drafts;

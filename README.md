@@ -4,7 +4,7 @@ Personal website of an Information Systems student at **Kazakh-British Technical
 (KBTU), School of Information Technology and Engineering (SITE)**, built through a documented
 vibe-coding workflow for the Software Engineering course (TSIS #01).
 
-- **Live site:** `https://<your-subdomain>.freedev.app` *(fill in after deployment)*
+- **Live site:** https://talgatbekabilkhaiyr.freedev.app
 - **Repository:** https://github.com/atalgatbek/software-tsis
 - **Languages:** Қазақша · Русский · English
 - **Stack:** plain PHP 8, MySQL, hand-written CSS, a little vanilla JavaScript. No framework,
