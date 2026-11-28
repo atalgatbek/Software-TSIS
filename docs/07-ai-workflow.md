@@ -233,8 +233,12 @@ docs(T2): content inventory, privacy classification and ethics review
 docs(T1): requirements baseline, backlog and agile plan
 ```
 
-## 6. Owner's evaluation of the AI workflow (to be completed by the owner)
+## 6. Owner's evaluation of the AI workflow
 
-> *Write 3–5 sentences in your own words: what the assistant did well, where you had to
-> correct it, what you checked yourself (Kazakh texts, facts, deployment), and whether you
-> trust the result.*
+*(From the owner's answers, 2026-11-28.)* The AI did almost everything very well: it wrote
+the code, tests and documentation and guided me step by step through the InfinityFree
+deployment, which was the hardest part for me (database settings, DNS). Its mistakes were
+mostly in Kazakh — it misspelled my own name, which I corrected on the live site. I checked
+myself the spelling of all data in Kazakh, Russian and English and that every function of
+the deployed site works. I trust the result because every important AI claim was verified
+by a test, a reproduction or by me.
