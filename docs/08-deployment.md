@@ -117,8 +117,11 @@ To create the tag after the last change: `git tag -a v1.0.0 -m "Submitted releas
 | `setup.php`, second try | Tables ready, owner and reviewer accounts created | `launch/03-setup-accounts-created.png` |
 | Setup disabled | `setup_token` emptied, `setup.php` deleted → 404 | `launch/04-setup-disabled-404-kk.png` |
 
-Screenshots of the private area are not stored in this public repository because they
-show private content; the owner keeps them for the demonstration.
+Public-page screenshots of the launch checks are in `docs/evidence/launch/`
+(05 contact, 06 localized validation errors, 07 education in Kazakh, 08 `/app/config.php`
+→ 403, 09 Kazakh home page before the name fix, 10 phone with the Russian menu and dark
+theme). Screenshots of the private area are **not** stored in this public repository
+because they show private content; the owner keeps them for the demonstration.
 
 ## 5. Known hosting limitations (InfinityFree free plan)
 
