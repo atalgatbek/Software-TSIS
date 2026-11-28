@@ -19,8 +19,8 @@ owner account password, `config.php`.
 ## Things only you can do
 
 - [ ] Create the GitHub repository and give its name to the assistant (or push yourself).
-- [ ] Read every Kazakh and Russian text on the site and fix anything unnatural (T5).
-- [ ] Check the subject descriptions and the Cyrillic spelling of your name (T2).
+- [x] Read every Kazakh and Russian text on the site and fix anything unnatural (T5). Done 2026-11-28, no corrections.
+- [x] Check the subject descriptions and the Cyrillic spelling of your name (T2). Done 2026-11-28.
 - [ ] Fill `private-content.php` with your real private texts (draft provided outside Git).
 - [ ] Deploy to InfinityFree (`docs/08-deployment.md`), run the launch checklist L-01…L-18, take screenshots.
 - [ ] Manual user test with **at least one other person** (`docs/06-testing.md` §4), write down defects and fixes.

@@ -75,9 +75,9 @@ Translations were drafted by the AI assistant and must be reviewed by a person
 | Step | Who | Status |
 |---|---|---|
 | Automatic checks: same keys, no empty strings, no English left in kk/ru, same list lengths | tests U-01…U-06 | ✅ passed |
-| Russian read-through on every page | Owner (native speaker) | ☐ to do |
-| Kazakh read-through on every page, especially subject names and the privacy statement | Owner (native speaker) | ☐ to do |
-| Check personal names in Cyrillic (Талғатбек Әбілқайыр / Талгатбек Абилхаир in meta descriptions) | Owner | ☐ to do |
+| Russian read-through on every page | Owner (native speaker) | ✅ 2026-11-28 — no corrections needed |
+| Kazakh read-through on every page, especially subject names and the privacy statement | Owner (native speaker) | ✅ 2026-11-28 — no corrections needed |
+| Check personal names in Cyrillic (Талғатбек Әбілқайыр / Талгатбек Абилхаир in meta descriptions) | Owner | ✅ 2026-11-28 — confirmed |
 | Check on the deployed site on a phone | Owner | ☐ to do |
 
 Corrections made during review are recorded here:
