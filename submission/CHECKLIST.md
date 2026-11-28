@@ -18,14 +18,14 @@ owner account password, `config.php`.
 
 ## Things only you can do
 
-- [ ] Create the GitHub repository and give its name to the assistant (or push yourself).
+- [x] Create the GitHub repository and give its name to the assistant (or push yourself).
 - [x] Read every Kazakh and Russian text on the site and fix anything unnatural (T5). Done 2026-11-28, no corrections.
 - [x] Check the subject descriptions and the Cyrillic spelling of your name (T2). Done 2026-11-28.
-- [ ] Fill `private-content.php` with your real private texts (draft provided outside Git).
-- [ ] Deploy to InfinityFree (`docs/08-deployment.md`), run the launch checklist L-01…L-18, take screenshots.
-- [ ] Manual user test with **at least one other person** (`docs/06-testing.md` §4), write down defects and fixes.
-- [ ] Check in Firefox / Safari / Edge or a phone browser (§4 of testing doc).
-- [ ] Rewrite the reflection in your own words, 400–600 words (`docs/09-reflection.md`).
+- [x] Fill `private-content.php` with your real private texts (draft provided outside Git).
+- [x] Deploy to InfinityFree (`docs/08-deployment.md`), run the launch checklist L-01…L-18, take screenshots.
+- [x] Manual user test with **at least one other person** (`docs/06-testing.md` §4), write down defects and fixes.
+- [x] Check in Firefox / Safari / Edge or a phone browser (§4 of testing doc). Done: Safari on iPhone, Chrome on Windows; Firefox and Edge not checked.
+- [x] Reflection from your own answers, 400–600 words (`docs/09-reflection.md`).
 - [ ] Tag the release `v1.0.0`, fill `04_Demo.txt`, rebuild the PDFs, send the email.
 - [ ] Be ready to explain the code, architecture, AI decisions, security choices and limitations in the demo.
 

@@ -155,13 +155,19 @@ Tasks for the tester:
 4. "Send the owner a short message." (form, try one mistake first)
 5. "Turn on the dark theme." (theme)
 
-| Tester | Device / browser | Task | Success? | Time | Problems observed / comments |
-|---|---|---|---|---|---|
-| e.g. "A." (classmate) | iPhone, Safari | 1 | | | |
-| | | 2 | | | |
-| | | 3 | | | |
-| | | 4 | | | |
-| | | 5 | | | |
+**Executed 2026-11-28.** Tester: a friend of the owner (name not published).
+Device: laptop, web browser. The owner watched and did not help.
+
+| Task | Success? | Problems observed |
+|---|---|---|
+| 1. Find the university and the major | Yes | None |
+| 2. Switch language, open Projects | Yes | None |
+| 3. Open the project on GitHub | Yes | None |
+| 4. Send a message (first with an empty field) | Yes | None — the errors were understood |
+| 5. Turn on the dark theme | Yes | None |
+
+**Tester's feedback:** "The functionality is good, but I did not like the design."
+The tester was not confused at any step.
 
 Defects found in the user test are added to §6 with their correction.
 
@@ -169,9 +175,10 @@ Defects found in the user test are added to §6 with their correction.
 
 | Browser | Device | Pages + language switch | Theme | Form | Menu (mobile) | Result |
 |---|---|---|---|---|---|---|
-| Chrome (latest) | Windows/macOS | automated (T-01…T-38) | ✓ | ✓ | ✓ | Pass (automated) |
+| Chrome (latest) | Windows/macOS | automated (T-01…T-39) | ✓ | ✓ | ✓ | Pass (automated) |
+| Chrome | Windows laptop (owner, live site) | ✓ | ✓ | ✓ | — | Pass (manual, 2026-11-28) |
 | Firefox (latest) | Desktop | ☐ | ☐ | ☐ | — | |
-| Safari | iPhone | ☐ | ☐ | ☐ | ☐ | |
+| Safari | iPhone (owner, live site) | ✓ | ✓ | — | ✓ | Pass (manual, 2026-11-28) |
 | Edge | Desktop | ☐ | ☐ | ☐ | — | |
 | Chrome / Samsung Internet | Android | ☐ | ☐ | ☐ | ☐ | |
 
@@ -232,5 +239,5 @@ provider can read the server files.
 | DEF-13 | Visual check of the final screenshots | `main` had 0 px top padding on all pages: `.container` (class) overrode `main` (element) | Selector `main.container`; regression test T-39 (fails on the old CSS, checked) | T-39, `docs/evidence/final-local/` |
 | DEF-14 | Deployment (`setup.php` error message) | `config.php` used the placeholder database name shown by the panel (`if0_…_XXX`) instead of the real one | Real name `if0_…_site` entered; graceful error message helped to find it quickly | `docs/08-deployment.md` §4 |
 | DEF-15 | Owner, checking the live site | Kazakh first name misspelled by the AI (Әбілқайыр instead of Әбілхайыр) | Corrected in `kk.php`, T-04 updated | `docs/05-multilingual-accessibility.md` §5 |
-| | Manual user test | *(to be filled)* | | |
-| | Launch checklist | *(to be filled)* | | |
+| UT-01 | Manual user test (friend) | Not a defect but feedback: the tester did not like the visual design (functionality was fine) | Not changed in this release — recorded as the next improvement (`09-reflection.md`, "more personal visual design") | §4.1 |
+| — | Launch checklist (`08-deployment.md` §2) | No new defects; DEF-14 and DEF-15 found during deployment | — | `docs/evidence/launch/` |
