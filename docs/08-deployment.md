@@ -71,22 +71,22 @@ Do this on the **deployed** site, on a computer and on a phone. Put screenshots 
 
 | ID | Check | Expected | Result |
 |---|---|---|---|
-| L-01 | Open `http://<subdomain>` | Redirects to `https://` with a valid certificate (lock icon) | ☐ |
+| L-01 | Open `http://<subdomain>` | Redirects to `https://` with a valid certificate (lock icon) | ✅ 2026-11-28 |
 | L-02 | Open every page from the menu: Home, Education, Projects, Interests, Plans, Contact, Privacy, Log in | All open, the menu item is highlighted | ☐ |
 | L-03 | On each page switch ҚАЗ → РУС → ENG | Same page, text and browser tab title change | ☐ |
 | L-04 | Open another page after choosing Kazakh | Still Kazakh | ☐ |
 | L-05 | Look at Kazakh letters ә ғ қ ң ө ұ ү һ і on Home and Education | Shown correctly, no "?" or "Ã" | ☐ |
 | L-06 | All assets load (styles, theme button, favicon) | No broken styles, DevTools Console has no 404 | ☐ |
 | L-07 | Theme button → dark, reload | Stays dark | ☐ |
-| L-08 | Contact form: send empty → errors; send valid message | Localized errors; then "Thank you!" | ☐ |
+| L-08 | Contact form: send empty → errors; send valid message | Localized errors; then "Thank you!" | ◐ 2026-11-28 localized errors shown; valid message still to send |
 | L-09 | Log in as owner → Private area → message from L-08 visible → delete it | Works | ☐ |
-| L-10 | Log in as reviewer | 4 sections visible, no "Messages" section | ☐ |
+| L-10 | Log in as reviewer | 4 sections visible, no "Messages" section | ✅ 2026-11-28 |
 | L-11 | Log out, press Back, reload | Redirected to login | ☐ |
 | L-12 | Wrong password 6 times (use a fake username) | "Too many failed attempts" | ☐ |
-| L-13 | Open `https://<subdomain>/app/config.php` and `/app/private-content.php` | 403 Forbidden (no content) | ☐ |
+| L-13 | Open `https://<subdomain>/app/config.php` and `/app/private-content.php` | 403 Forbidden (no content) | ✅ 2026-11-28 (`/app/config.php` → InfinityFree 403 page) |
 | L-14 | Open `https://<subdomain>/setup.php` | 404 (setup disabled and deleted) | ✅ 2026-11-28 — localized 404 (`launch/04-setup-disabled-404-kk.png`) |
 | L-15 | Open `https://<subdomain>/abc` | Localized 404 page | ☐ |
-| L-16 | Phone (real device): menu button, language switch, form, no sideways scrolling | Works | ☐ |
+| L-16 | Phone (real device): menu button, language switch, form, no sideways scrolling | Works | ✅ 2026-11-28 iPhone: menu, Russian, dark theme |
 | L-17 | securityheaders.com or browser DevTools → Network → Response headers | CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy present | ☐ |
 | L-18 | Lighthouse (Chrome DevTools) on Home, mobile | Note Performance / Accessibility / Best Practices / SEO scores | ☐ |
 
@@ -116,6 +116,9 @@ To create the tag after the last change: `git tag -a v1.0.0 -m "Submitted releas
 | `setup.php`, first try | "Cannot connect to the database": the database name in `config.php` was the panel's placeholder `if0_…_XXX`, not the real `if0_…_site` (DEF-14) | — |
 | `setup.php`, second try | Tables ready, owner and reviewer accounts created | `launch/03-setup-accounts-created.png` |
 | Setup disabled | `setup_token` emptied, `setup.php` deleted → 404 | `launch/04-setup-disabled-404-kk.png` |
+
+Screenshots of the private area are not stored in this public repository because they
+show private content; the owner keeps them for the demonstration.
 
 ## 5. Known hosting limitations (InfinityFree free plan)
 
