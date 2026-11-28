@@ -47,7 +47,7 @@ test('T-04 Kazakh and Cyrillic characters are served as UTF-8 (NFR-09)', async (
         expect(html).toContain(letter);
     }
     await page.goto('/?lang=kk');
-    await expect(page.locator('h1')).toHaveText('Сәлем, мен Әбілқайырмын');
+    await expect(page.locator('h1')).toHaveText('Сәлем, мен Әбілхайырмын');
     const charset = await page.evaluate(() => document.characterSet);
     expect(charset).toBe('UTF-8');
 });

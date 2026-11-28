@@ -77,15 +77,15 @@ Translations were drafted by the AI assistant and must be reviewed by a person
 | Automatic checks: same keys, no empty strings, no English left in kk/ru, same list lengths | tests U-01…U-06 | ✅ passed |
 | Russian read-through on every page | Owner (native speaker) | ✅ 2026-11-28 — no corrections needed |
 | Kazakh read-through on every page, especially subject names and the privacy statement | Owner (native speaker) | ✅ 2026-11-28 — no corrections needed |
-| Check personal names in Cyrillic (Талғатбек Әбілқайыр / Талгатбек Абилхаир in meta descriptions) | Owner | ✅ 2026-11-28 — confirmed |
-| Check on the deployed site on a phone | Owner | ☐ to do |
+| Check personal names in Cyrillic (Талғатбек Әбілхайыр / Талгатбек Абилхаир in meta descriptions) | Owner | ✅ 2026-11-28 — corrected on the deployed site (see below) |
+| Check on the deployed site | Owner | ✅ 2026-11-28 — found the name error below |
 
 Corrections made during review are recorded here:
 
 | Date | Language | Before | After | Reason |
 |---|---|---|---|---|
 | 2026-11-26 | kk | Жоба жобалары (черновиктер) | Жобалардың алғашқы нұсқалары | Repeated word and a Russian loanword; unnatural Kazakh (found by the assistant's self-review) |
-| | | | | |
+| 2026-11-28 | kk | Әбілқайыр (greeting and 6 meta descriptions) | Әбілхайыр | Owner noticed on the live site that the AI had spelled the first name wrongly in Kazakh. The AI guessed the spelling from the Latin form; only the owner knows the correct one (example of why every claim must be verified by a person). |
 
 ## 6. Accessibility
 
